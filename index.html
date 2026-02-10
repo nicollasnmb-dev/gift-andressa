@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Ano de Nós</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romantic: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            800: '#9f1239',
+                        }
+                    },
+                    fontFamily: {
+                        'hand': ['"Dancing Script"', 'cursive'],
+                        'body': ['"Outfit"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f2; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4af; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fb7185; 
+        }
+
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Floating Hearts Background */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.4);
+            animation: float 10s infinite;
+        }
+    </style>
+</head>
+<body class="bg-romantic-50 text-slate-700 font-body overflow-hidden h-screen w-screen relative">
+
+    <!-- Background Decoration -->
+    <div class="bg-hearts" id="bgHearts">
+        <!-- JS will populate hearts here -->
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full h-full relative">
+
+        <!-- PAGE 1: HOME -->
+        <section id="page1" class="page-section active flex-col justify-center items-center h-full w-full p-6 text-center">
+            <div class="relative group animate-fade-in">
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-300 to-romantic-400 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <!-- SUBSTITUA AQUI A FOTO PRINCIPAL -->
+                <img src="pictures/us.jpg" 
+                     alt="Nós dois" 
+                     class="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-white shadow-2xl transform transition hover:scale-105 duration-500">
+            </div>
+            
+            <h1 class="font-hand text-5xl md:text-7xl text-romantic-600 mt-8 mb-4 drop-shadow-sm">Nosso 1º Ano</h1>
+            
+            <button onclick="goToPage(2)" class="mt-8 px-8 py-4 bg-romantic-500 hover:bg-romantic-600 text-white rounded-full font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 animate-pulse-slow flex items-center gap-2">
+                <i class="fas fa-heart"></i> Aperta o botão amô
+            </button>
+        </section>
+
+        <!-- PAGE 2: LINHA DO TEMPO -->
+        <section id="page2" class="page-section flex-col h-full w-full pt-8 pb-4">
+            <div class="text-center mb-4 shrink-0">
+                <h2 class="font-hand text-4xl text-romantic-600">Nossa História</h2>
+                <p class="text-sm text-romantic-400">Deslize para ver nossos momentos</p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="flex-1 overflow-y-auto w-full max-w-2xl mx-auto px-6 relative space-y-8 py-4 scroll-smooth">
+                <!-- Vertical Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-romantic-200 rounded-full z-0"></div>
+
+                <!-- Card 1 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Maio de 2024</span>
+                        <img src="pictures/primeiro_encontro.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="O início">
+                        <h3 class="font-hand text-2xl text-romantic-600">Niver da Tia Fran</h3>
+                        <p class="text-sm text-gray-600">Acho que foi um dos nossos primeiros momentos juntos.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Junho de 2024</span>
+                        <img src="pictures/primeira_viagem.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Passeio">
+                        <h3 class="font-hand text-2xl text-romantic-600">Nossa Primeira Viagem</h3>
+                        <p class="text-sm text-gray-600">Foram ótimos dias, não podemos mentir...</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Outubro de 2024</span>
+                        <img src="pictures/revision.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Jantar">
+                        <h3 class="font-hand text-2xl text-romantic-600">Seu Revisão</h3>
+                        <p class="text-sm text-gray-600">Você foi pro revisão e acredito que lá pode ter sido um marco na sua vida. (Não tenho nenhuma foto com vc nesse dia que saco!)</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Novembro de 2024</span>
+                        <img src="pictures/cobrando_alianca.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Natal">
+                        <h3 class="font-hand text-2xl text-romantic-600">Tu cobrando aliança!</h3>
+                        <p class="text-sm text-gray-600">Vendo a linha do tempo aqui deu pra te entender. (Desculpa kkk)</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Dezembro de 2024</span>
+                        <img src="pictures/formatura_bruna.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Hoje">
+                        <h3 class="font-hand text-2xl text-romantic-600">Formatura da Bruna</h3>
+                        <p class="text-sm text-gray-600">Aqui a gente tava arrasando no look, ui! (Você principalmente)</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Dezembro de 2024</span>
+                        <img src="pictures/triste_viagem.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Hoje">
+                        <h3 class="font-hand text-2xl text-romantic-600">Sem seu amor, ficou...</h3>
+                        <p class="text-sm text-gray-600">Você toda tristezinha pq eu ia viajar. (Mto linda!)</p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Fevereiro de 2025</span>
+                        <img src="pictures/primeira_conferencia.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Hoje">
+                        <h3 class="font-hand text-2xl text-romantic-600">Nossa Primeira Conferência (São muitas eXPerienciasss)</h3>
+                        <p class="text-sm text-gray-600">Nossa primeira XP juntos, namorados e pá (Ja falei que você estava linda?? Mas aqui você estava demais slk)</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Fevereiro de 2025</span>
+                        <img src="pictures/dia_do_sim.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Hoje">
+                        <h3 class="font-hand text-2xl text-romantic-600">Dia do Sim</h3>
+                        <p class="text-sm text-gray-600">Nosso primeiro jogo do Soberano, em campo foi paia, porém por mais que fosse meio estranho ficou melhor depois. Estavamos namorando finalmente!</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="relative z-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="bg-white p-4 rounded-2xl shadow-md w-full md:w-3/4 border-2 border-romantic-100">
+                        <span class="bg-romantic-200 text-romantic-800 text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block">Fevereiro de 2026</span>
+                        <img src="pictures/aquiestamos.jpg" class="w-full h-48 object-cover rounded-lg mb-3" alt="Hoje">
+                        <h3 class="font-hand text-2xl text-romantic-600">Aqui Estamos</h3>
+                        <p class="text-sm text-gray-600">Nossa vida juntos, com tantas memórias e momentos incríveis. Você é a melhor companheira que alguém pode ter.</p>
+                    </div>
+                </div>
+                
+                <!-- Spacer for scrolling -->
+                <div class="h-16"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="shrink-0 p-4 bg-white/80 backdrop-blur-sm border-t border-romantic-200 flex justify-between max-w-2xl mx-auto w-full rounded-t-xl">
+                <button onclick="goToPage(1)" class="text-romantic-500 hover:text-romantic-700 font-bold transition">
+                    <i class="fas fa-arrow-left mr-2"></i> Voltar
+                </button>
+                <button onclick="goToPage(3)" class="bg-romantic-500 hover:bg-romantic-600 text-white px-6 py-2 rounded-full font-bold shadow transition">
+                    Próxima <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 3: CARTA -->
+        <section id="page3" class="page-section flex-col h-full w-full items-center justify-center p-6 bg-romantic-50">
+            <div class="max-w-xl w-full relative group animate-fade-in">
+                <!-- Paper Background Effect -->
+                <div class="bg-[#fffdf7] p-8 md:p-12 rounded-lg shadow-xl border border-romantic-100 relative transform rotate-1 transition hover:rotate-0 duration-500">
+                    <!-- Tape Effect -->
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-romantic-200/50 rotate-[-2deg]"></div>
+                    
+                    <h2 class="font-hand text-3xl text-romantic-600 mb-6 text-center">Para o meu amor,</h2>
+                    
+                    <p class="font-hand text-xl md:text-2xl leading-relaxed text-gray-700 text-justify">
+                        "1 ano desde aquele dia. (Claro que teve os dias antes mas o sim foi a um aninho atrás). Obrigado pela sua companhia e por querer estar comigo me ajudando a crescer cada dia mais, espero que possamos ter um ao outro por um bom tempo, compartilhando sonhos, metas e tudo aquilo que nos deixa mais próximos seja uma dificuldade, ou algo que te deixou triste ou feliz, sla, só quero que a gente possa sempre contar um com o outro fazendo com que nossa relação possa continuar crescendo e evoluindo sempre!"
+                    </p>
+                    
+                    <div class="mt-8 text-right font-hand text-2xl text-romantic-500">
+                        Com todo meu amor.
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex gap-4">
+                <button onclick="goToPage(2)" class="px-6 py-2 text-romantic-500 font-bold border-2 border-romantic-300 rounded-full hover:bg-romantic-50 transition">
+                    Anterior
+                </button>
+                <button onclick="goToPage(4)" class="px-6 py-2 bg-romantic-500 text-white font-bold rounded-full shadow hover:bg-romantic-600 transition">
+                    Próxima Página
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: MÚSICA -->
+        <section id="page4" class="page-section flex-col h-full w-full items-center justify-center p-6 text-center">
+            
+            <div class="max-w-md w-full bg-white/60 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white animate-fade-in">
+                <div class="w-16 h-16 bg-romantic-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                    <i class="fas fa-music text-romantic-500 text-2xl"></i>
+                </div>
+                
+                <h2 class="font-hand text-3xl text-romantic-700 mb-2">Nossa Trilha Sonora</h2>
+                <p class="text-sm text-gray-600 mb-6 italic">"Essa música melosa foi a única que eu lembrei, (Você que me enviou pra postar uma vez kkk)"</p>
+                
+                <!-- Spotify Preview Player -->
+                <div class="rounded-2xl overflow-hidden shadow-lg border-4 border-romantic-200 mb-4">
+                    <iframe style="border-radius:12px" 
+                            src="https://open.spotify.com/embed/track/2kfGoV9a5dbSKCNmUWH2ZF?utm_source=generator" 
+                            width="100%" 
+                            height="152" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy">
+                    </iframe>
+                </div>
+
+                <!-- Botão para abrir no Spotify -->
+                <a href="https://open.spotify.com/intl-pt/track/2kfGoV9a5dbSKCNmUWH2ZF?si=6c98178ae84a45c9" 
+                   target="_blank" 
+                   class="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white font-bold rounded-full shadow-lg hover:bg-green-600 transition transform hover:scale-105 mb-6">
+                    <i class="fab fa-spotify text-xl"></i>
+                    Ouvir no Spotify
+                </a>
+
+                <div class="flex justify-center gap-4 mt-4">
+                    <button onclick="goToPage(3)" class="px-6 py-2 text-romantic-500 font-bold border-2 border-romantic-300 rounded-full hover:bg-romantic-50 transition">
+                        Voltar
+                    </button>
+                    <button onclick="goToPage(5)" class="px-6 py-2 bg-romantic-500 text-white font-bold rounded-full shadow hover:bg-romantic-600 transition">
+                        Ver Contador
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: CONTADOR -->
+        <section id="page5" class="page-section flex-col h-full w-full items-center justify-center p-6 text-center bg-gradient-to-t from-romantic-200 to-romantic-50">
+            
+            <h2 class="font-hand text-4xl md:text-5xl text-romantic-700 mb-4 animate-fade-in">Que essa contagem possa só aumentar</h2>
+            <p class="text-romantic-500 mb-8 font-bold">Juntos desde 10/02/2025</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl w-full animate-fade-in">
+                <!-- Year -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-400">
+                    <div id="years" class="text-4xl md:text-6xl font-bold text-romantic-600 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Anos</div>
+                </div>
+                <!-- Month -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-400">
+                    <div id="months" class="text-4xl md:text-6xl font-bold text-romantic-600 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Meses</div>
+                </div>
+                <!-- Days -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-400">
+                    <div id="days" class="text-4xl md:text-6xl font-bold text-romantic-600 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Dias</div>
+                </div>
+                <!-- Hours -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-300">
+                    <div id="hours" class="text-4xl md:text-6xl font-bold text-romantic-500 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Horas</div>
+                </div>
+                <!-- Minutes -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-300">
+                    <div id="minutes" class="text-4xl md:text-6xl font-bold text-romantic-500 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Minutos</div>
+                </div>
+                <!-- Seconds -->
+                <div class="bg-white p-4 rounded-xl shadow-lg border-b-4 border-romantic-300">
+                    <div id="seconds" class="text-4xl md:text-6xl font-bold text-romantic-500 tabular-nums">0</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500 mt-1">Segundos</div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <button onclick="goToPage(4)" class="px-8 py-3 bg-white text-romantic-500 font-bold border-2 border-romantic-500 rounded-full hover:bg-romantic-50 transition shadow-md">
+                    <i class="fas fa-arrow-left mr-2"></i> Voltar
+                </button>
+            </div>
+            
+            <div class="mt-8 text-romantic-400 text-sm">
+                Feito com <i class="fas fa-heart text-red-500 animate-pulse"></i> pra você.
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navigation Logic
+        function goToPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Wait a tiny bit for transition (optional, CSS handles opacity)
+            setTimeout(() => {
+                 document.getElementById(`page${pageNumber}`).classList.add('active');
+            }, 50);
+        }
+
+        // Floating Hearts Background Generator
+        function createHearts() {
+            const container = document.getElementById('bgHearts');
+            const heartCount = 15; // Number of hearts
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('i');
+                heart.classList.add('fas', 'fa-heart', 'heart-bg');
+                
+                // Random positioning and size
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.opacity = Math.random() * 0.3;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // Timer Logic
+        function updateCounter() {
+            const startDate = new Date("2025-02-10T00:00:00");
+            const now = new Date();
+            
+            let diff = now - startDate;
+
+            // Basic calculations
+            const years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            
+            // Adjust for negative days/months (simple logic)
+            if (days < 0) {
+                months--;
+                // Get days in previous month
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                // years--; // Not decreasing year here because we rely on full year diff initially, but let's correct:
+                // Actually, standard approach:
+            }
+            
+            // Recalculating precisely using a cleaner approach for display
+            // Since "Years, Months, Days" is complex with variable month lengths, 
+            // we will use a visual approximation for the "rollover" effect.
+            
+            let y = now.getFullYear() - startDate.getFullYear();
+            let m = now.getMonth() - startDate.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < startDate.getDate())) {
+                y--;
+                m += 12;
+            }
+            
+            // Recalculate months relative to last year anniversary
+            if (now.getDate() < startDate.getDate()) {
+                m--;
+            }
+            if (m < 0) m = 11; // Safety fallback
+
+            // Calculate days excluding full months
+            // Create a date object for the last month anniversary
+            let lastMonthAnniv = new Date(now.getFullYear(), now.getMonth(), startDate.getDate());
+            if (now < lastMonthAnniv) {
+                lastMonthAnniv = new Date(now.getFullYear(), now.getMonth() - 1, startDate.getDate());
+            }
+            
+            let dayDiff = Math.floor((now - lastMonthAnniv) / (1000 * 60 * 60 * 24));
+            
+            // Time parts
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            // Update DOM
+            document.getElementById('years').innerText = y < 0 ? 0 : y;
+            document.getElementById('months').innerText = m;
+            document.getElementById('days').innerText = dayDiff;
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            setInterval(updateCounter, 1000);
+            updateCounter(); // Initial call
+        });
+
+    </script>
+</body>
+</html>
